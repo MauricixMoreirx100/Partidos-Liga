@@ -310,11 +310,12 @@ División Profesional."
                 !isInternational && timeframe == Timeframe.WEEK -> "Esta semana.
 Calendario."
                 !isInternational -> "Última semana.
-Resultados."
-                activeScope == MatchScope.CHAMPIONS -> "Champions
-League."
-                else -> "Libertadores y
-Sudamericana."
+val heroTitle = when {
+                !isInternational && timeframe == Timeframe.TODAY -> "Hoy en Bolivia.\nDivisión Profesional."
+                !isInternational && timeframe == Timeframe.WEEK -> "Esta semana.\nCalendario."
+                !isInternational -> "Última semana.\nResultados."
+                activeScope == MatchScope.CHAMPIONS -> "Champions\nLeague."
+                else -> "Libertadores y\nSudamericana."
             }
 
             LazyColumn(
