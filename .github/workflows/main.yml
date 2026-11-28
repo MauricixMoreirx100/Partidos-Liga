@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: futbol_bolivia_android
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: FutbolBolivia-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: futbol_bolivia_android/app/build/outputs/apk/debug/app-debug.apk
